@@ -1,0 +1,11 @@
+.env
+.env.*
+vendor/
+node_modules/
+__pycache__/
+*.log
+.DS_Store
+/config/db.php
+/storage/
+/uploads/*
+!/uploads/.gitkeep

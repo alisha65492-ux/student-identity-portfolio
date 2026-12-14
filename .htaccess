@@ -1,0 +1,16 @@
+# Student Identity & Portfolio System - root .htaccess
+# Enables the pretty public verification URL used in QR codes and shared links:
+#   /verify/student/{token}   -->  /verification/verify.php?token={token}
+#
+# Requires mod_rewrite (enabled by default in XAMPP's Apache).
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # /verify/student/{token} -> verification/verify.php?token={token}
+    RewriteRule ^verify/student/([a-zA-Z0-9]+)/?$ verification/verify.php?token=$1 [L,QSA]
+</IfModule>
+
+# Block direct browsing of the uploads folder's subdirectories (files can still
+# be linked to directly and downloaded, but the folder listing itself is hidden).
+Options -Indexes
